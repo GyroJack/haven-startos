@@ -1,16 +1,19 @@
-import { i18n } from './i18n'
 import { sdk } from './sdk'
-import { uiPort } from './utils'
+import { relayPort } from './utils'
 
 export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
-  const uiMulti = sdk.MultiHost.of(effects, 'ui-multi')
-  const uiMultiOrigin = await uiMulti.bindPort(uiPort, {
+  // HAVEN serves everything — the web landing page, the Blossom media server, and the
+  // Nostr relay websockets (/, /private, /chat, /inbox) — over a single HTTP port.
+  const relayMulti = sdk.MultiHost.of(effects, 'relay-multi')
+  const relayOrigin = await relayMulti.bindPort(relayPort, {
     protocol: 'http',
   })
-  const ui = sdk.createInterface(effects, {
-    name: i18n('Web UI'),
-    id: 'ui',
-    description: i18n('The web interface of Hello World'),
+
+  const relay = sdk.createInterface(effects, {
+    name: 'Relay & Web UI',
+    id: 'relay',
+    description:
+      'The HAVEN web page, Blossom media server, and Nostr relay endpoints. Point a Nostr client at this address (wss://) to use the relay, or open it in a browser to see the landing page.',
     type: 'ui',
     masked: false,
     schemeOverride: null,
@@ -19,7 +22,7 @@ export const setInterfaces = sdk.setupInterfaces(async ({ effects }) => {
     query: {},
   })
 
-  const uiReceipt = await uiMultiOrigin.export([ui])
+  const relayReceipt = await relayOrigin.export([relay])
 
-  return [uiReceipt]
+  return [relayReceipt]
 })

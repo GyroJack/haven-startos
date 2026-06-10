@@ -1,25 +1,33 @@
-# Hello World
+# HAVEN on StartOS
 
-You've installed Hello World — there's nothing to configure and nothing to set up. This page covers how to open the page it serves and where to read more. (If you're a developer, Hello World is also the recommended packaging template.)
+HAVEN is your **sovereign personal Nostr relay** — four relays in one (Private, Chat, Inbox, Outbox) plus a built-in Blossom media server.
 
-## Documentation
+## First-time setup
 
-- [Hello World upstream docs](https://github.com/Start9Labs/hello-world/blob/master/README.md) — the README for the web server this package runs.
-- [StartOS Packaging Guide](https://docs.start9.com/packaging) — how to build a StartOS service package from that template.
+HAVEN will not start until you tell it who you are.
 
-## What you get on StartOS
+1. Go to **Actions → Configure**.
+2. Enter your **Owner npub** (your Nostr public key, `npub1…`). This is required.
+3. Enter an **Advertised Relay URL** — the address other people will use to reach your relay. Copy a hostname from this service's **Interfaces** section (your Tor `.onion` address, or a custom domain if you've set one up) and paste it in **without** the `wss://` prefix.
+4. Optionally set a **Relay Name** and adjust anything under **Advanced Settings**, **Access Control & Relay Lists**, or **Off-site Backup**.
+5. Save, then **Start** (or **Restart**) the service.
 
-- **A running web server** that serves a single static page.
-- **Nothing to configure and no actions** — the service starts on its own and is immediately usable.
+Once a valid owner npub is set, the health check switches from "Setup Required" to "Relay", and HAVEN is live.
 
-## Getting set up
+## Connecting
 
-There's no setup wizard, no admin password, no first-run prompt — Hello World is usable the moment it starts. To view the page it serves:
+This service exposes a single address under **Interfaces** that serves everything:
 
-1. Open Hello World's **Dashboard** tab.
-2. Click the **Web UI** interface to open the served page in your browser.
+- **As a relay:** add it to your Nostr client using the `wss://` scheme, e.g. `wss://<your-onion-address>`. The four sub-relays live at the root and under `/private`, `/chat`, and `/inbox`.
+- **In a browser:** open the same address to see the HAVEN landing page and the Blossom media server.
 
-## Limitations
+You are always whitelisted as the owner. To let others use your private/chat relays or upload media, add their npubs under **Access Control & Relay Lists → Whitelisted npubs**.
 
-- Hello World is intentionally minimal. It is not a useful service on its own; it exists to demonstrate the StartOS packaging system.
-- The page content is static and cannot be customized through the StartOS UI.
+## Backups
+
+All of HAVEN's data — its databases, your Blossom media, and configuration — lives on the `main` volume and is included in **StartOS backups** automatically. The optional **Off-site Backup (S3)** setting is HAVEN's own additional backup to an external S3-compatible bucket; leave it set to *None* unless you specifically want that.
+
+## Notes
+
+- **Database engine:** LMDB by default (HAVEN's default). BadgerDB is available under Advanced. Switching engines after data is stored starts a fresh, separate database.
+- Changes made in the **Configure** action take effect after you **Restart** the service.

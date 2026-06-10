@@ -6,6 +6,21 @@
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="96" fill="url(#bg)"/>
-  <path d="M256 120c-88.4 0-160 58.1-160 129.8 0 41.4 23.6 78.4 60.5 103.2l-12.9 51.5a8 8 0 0 0 11.6 8.8l62.6-36.1c12.3 2.5 25.2 3.8 38.2 3.8 88.4 0 160-58.1 160-129.8S344.4 120 256 120z" fill="white" opacity="0.95"/>
-  <text x="256" y="270" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="64" fill="#4F46E5">Hello!</text>
+  <g fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round">
+    <!-- vault door ring -->
+    <circle cx="256" cy="256" r="150"/>
+    <circle cx="256" cy="256" r="58"/>
+    <!-- dial spokes -->
+    <line x1="256" y1="44"  x2="256" y2="120"/>
+    <line x1="256" y1="392" x2="256" y2="468"/>
+    <line x1="44"  y1="256" x2="120" y2="256"/>
+    <line x1="392" y1="256" x2="468" y2="256"/>
+    <!-- diagonal handle bars -->
+    <line x1="121" y1="121" x2="174" y2="174"/>
+    <line x1="391" y1="121" x2="338" y2="174"/>
+    <line x1="121" y1="391" x2="174" y2="338"/>
+    <line x1="391" y1="391" x2="338" y2="338"/>
+  </g>
+  <!-- central hub -->
+  <circle cx="256" cy="256" r="20" fill="#ffffff"/>
 </svg>

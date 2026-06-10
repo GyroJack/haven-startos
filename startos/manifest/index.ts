@@ -2,19 +2,25 @@ import { setupManifest } from '@start9labs/start-sdk'
 import { long, short } from './i18n'
 
 export const manifest = setupManifest({
-  id: 'hello-world',
-  title: 'Hello World',
+  id: 'haven',
+  title: 'HAVEN',
   license: 'MIT',
-  packageRepo: 'https://github.com/Start9Labs/hello-world-startos',
-  upstreamRepo: 'https://github.com/Start9Labs/hello-world',
-  marketingUrl: 'https://start9.com/',
-  donationUrl: 'https://donate.start9.com/',
+  packageRepo: 'https://github.com/barrydeen/haven',
+  upstreamRepo: 'https://github.com/barrydeen/haven',
+  marketingUrl: 'https://github.com/barrydeen/haven',
+  donationUrl: null,
   description: { short, long },
   volumes: ['main'],
   images: {
-    'hello-world': {
-      source: { dockerTag: 'ghcr.io/start9labs/hello-world:2.0.0' },
-      arch: ['x86_64', 'aarch64', 'riscv64'],
+    haven: {
+      source: {
+        dockerBuild: {
+          dockerfile: 'Dockerfile',
+          workdir: '.',
+        },
+      },
+      arch: ['x86_64', 'aarch64'],
+      emulateMissingAs: null,
     },
   },
   alerts: {
